@@ -7,11 +7,22 @@ var road_length := 500.0
 var ui_speed: Label
 
 func _ready() -> void:
+	_register_controls()
 	_setup_world()
 	_build_track()
 	_build_car()
 	_setup_camera()
 	_setup_hud()
+
+func _register_controls() -> void:
+	for action in ["accelerate", "brake", "steer_left", "steer_right"]:
+		if not InputMap.has_action(action):
+			InputMap.add_action(action)
+	var keys := {"accelerate": KEY_W, "brake": KEY_S, "steer_left": KEY_A, "steer_right": KEY_D}
+	for action in keys:
+		var event := InputEventKey.new()
+		event.physical_keycode = keys[action]
+		InputMap.action_add_event(action, event)
 
 func _process(delta: float) -> void:
 	var throttle := Input.get_action_strength("accelerate")
