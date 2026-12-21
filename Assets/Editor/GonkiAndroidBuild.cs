@@ -12,8 +12,8 @@ public static class GonkiAndroidBuild
     public static void Build()
     {
         EnsureScene();
-        string output = "Build/Android/GONKI.apk";
-        Directory.CreateDirectory("Build/Android");
+        string output = "build/Android/GONKI.apk";
+        Directory.CreateDirectory("build/Android");
         var options = new BuildPlayerOptions
         {
             scenes = new[] { "Assets/Scenes/GONKI.unity" },
@@ -25,7 +25,7 @@ public static class GonkiAndroidBuild
         PlayerSettings.companyName = "GONKI Studio";
         PlayerSettings.applicationIdentifier = "com.gonki.streetracing";
         PlayerSettings.bundleVersion = "0.1.0";
-        PlayerSettings.Android.minSdkVersion = Android最低Sdk();
+        PlayerSettings.Android.minSdkVersion = UnityEditor.Android.AndroidSdkVersions.AndroidApiLevelAuto;
         PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.IL2CPP);
         PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
         PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
@@ -35,8 +35,6 @@ public static class GonkiAndroidBuild
         Debug.Log("GONKI APK created: " + output);
     }
 
-    private static UnityEditor.Android.AndroidSdkVersions Android最低Sdk()
-        => UnityEditor.Android.AndroidSdkVersions.AndroidApiLevelAuto;
 
     private static void EnsureScene()
     {
@@ -175,7 +173,6 @@ public static class GonkiAndroidBuild
     private static void MakeCity()
     {
         var buildingMat = Mat("City Concrete", new Color(.19f,.24f,.29f), .15f, .35f);
-        var windowMat = Mat("Blue Glass", new Color(.12f,.25f,.34f), .45f, .8f);
         for (int i = 0; i < 32; i++)
         {
             float a = i * Mathf.PI * 2f / 32f;
